@@ -463,8 +463,17 @@ pre > code {
   min-height: 25vh;
   background-color: #f5f5f5;
 }
-.row-community-networks--twitter-feed {
-  background-color: #f5f5f5;
+
+.community-icon {
+  color: #72767b;
+}
+
+.fa-mastodon.community-icon {
+  color: #5B4BE1;
+}
+
+.community-icon--bluesky {
+  color: #0A79FC;
 }
 
 .page-title {
