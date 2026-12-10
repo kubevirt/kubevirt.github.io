@@ -57,13 +57,7 @@ NAME       AGE     PHASE
 kubevirt   3m20s   Deployed
 ```
 
-## Enable Live Migration
-
-Live migration is, at the time of writing, not a standard feature in KubeVirt. To enable the feature, create a `ConfigMap` in the "kubevirt" `Namespace` called "kubevirt-config".
-
-```bash
-{% include scriptlets/migration/01_enable_livemigration_feature.sh -%}
-```
+Live migration is enabled by default in KubeVirt, so no feature gate or `ConfigMap` is needed.
 
 ## Create a Virtual Machine
 
