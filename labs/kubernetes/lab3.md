@@ -49,7 +49,7 @@ If you're running in a virtualized environment, in order to be able to run VMs h
 
 ```sh
 $ kubectl -n kubevirt patch kubevirt kubevirt --type=merge --patch '{"spec":{"configuration":{"developerConfiguration":{"useEmulation":true}}}}'
-configmap/kubevirt-config created
+kubevirt.kubevirt.io/kubevirt patched
 ```
 
 Let's check the deployment:
