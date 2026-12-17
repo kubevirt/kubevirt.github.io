@@ -459,6 +459,9 @@ pre > code {
 .row-community-calendar {
   min-height: 10vh;
 }
+.row-community-governance {
+  min-height: 10vh;
+}
 .row-community-networks {
   min-height: 25vh;
   background-color: #f5f5f5;
