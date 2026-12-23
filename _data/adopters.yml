@@ -59,6 +59,12 @@ adopters:
   - link: https://docs.kasten.io/latest/usage/openshift_virtualization.html?highlight=kubevirt
     logo: KastenbyVeeam.svg
     name: Kasten by Veeam
+  - link: https://docs.f5.com/cloud/public/v1/openshift_virtualization/
+    logo: F5.svg
+    name: F5 (BIG-IP VE)
+  - link: https://docs.f5.com/distributed-cloud/how-to/site-management/deploy-sms-openshift/
+    logo: F5.svg
+    name: F5 (XC)
   - link: https://isovalent.com/labs/cilium-kubevirt/
     logo: isovalent.svg
     name: Isovalent at Cisco
@@ -96,6 +102,9 @@ adopters:
   - link: https://metal.equinix.com/
     logo: EQUINIX.png
     name: EQUINIX
+  - link: https://www.f5.com/resources/white-papers/create-a-secure-multi-tenant-architecture-with-f5-velos
+    logo: F5.svg
+    name: F5 (F5OS)
   - link: https://www.h3c.com/en/Products_Technology/Enterprise_Products/Cloud_Computing/Cloud_Computing_Products/H3C_CloudOS/H3C_CloudOS_full-stack/
     logo: H3C.png
     name: H3C
