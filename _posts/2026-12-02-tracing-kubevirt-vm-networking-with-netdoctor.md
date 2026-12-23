@@ -27,16 +27,19 @@ This post introduces `kubectl netdoctor`, an open source kubectl plugin I wrote 
 
 ## The path a VM's packets take
 
-For a VM with a bridge-bound secondary network, a packet crosses all of this before it reaches the physical network:
+For a VM with a bridge-bound secondary network, a packet leaving the guest kernel's network stack crosses these devices before it reaches the physical network:
 
 ```text
-guest NIC -> virt-launcher pod -> Multus -> CNI plugin -> Linux bridge or OVS
-          -> host uplink / bond -> VLAN -> physical switch
+guest vNIC (driver) -> binding in the virt-launcher pod's network namespace (tap device, bridge)
+  -> pod interface (for example pod1234) -> veth pair
+  -> Linux bridge or OVS bridge on the node -> host uplink / bond (VLAN) -> physical switch
 ```
+
+Multus and the CNI plugin are not on that path. They are the control plane: when the virt-launcher pod starts, they create the pod interface, the `veth` pair and the bridge port, and set the VLAN. Most of what goes wrong is that one of those steps did not happen, or did not do what the NetworkAttachmentDefinition asked.
 
 When it breaks, the clues are scattered:
 
-- **The VMI:** interfaces, guest IP addresses and the binding.
+- **The VMI status:** much of what is needed is already here. For each interface it lists the interface name, the pod interface name, the IP and MAC addresses, and `infoSource`, which shows whether Multus reported the interface (`multus-status`) and whether the guest agent did.
 - **The virt-launcher pod:** the `Multus` annotations that say what was requested and what the CNI actually attached.
 - **The NetworkAttachmentDefinition:** the bridge, VLAN, trunks, MTU and IPAM it declares.
 - **The node:** whether that bridge exists, whether the OVS port really carries that tag, whether the node's upstream interface trunks the VLAN and whether every bond member is up.
@@ -98,6 +101,8 @@ Other checks follow the same pattern:
 - A host bridge that is down.
 - A detached bond member.
 - An MTU the host path cannot carry.
+
+Often, though, the cause is IPAM: an exhausted or wrongly configured address range, or a guest that does not use the address the CNI assigned. `netdoctor` shows the IPAM configuration the NetworkAttachmentDefinition declares next to the addresses the VMI and `Multus` report, and flags a destination that no declared address range or route covers. It does not inspect the IPAM plugin's own state, such as a `whereabouts` pool.
 
 ## Kernel evidence, and noisy neighbors
 
